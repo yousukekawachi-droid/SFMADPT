@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>奥行きの残効（KDE）｜連続体験版</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f2f4;color:#24313b;font:15px/1.55 system-ui,Meiryo,sans-serif}main{max-width:1060px;margin:auto;padding:12px 18px}h1{font-size:clamp(20px,3vw,28px);margin:0}p{margin:5px 0}button,select{font:inherit;padding:6px 10px;border:1px solid #aeb8bf;background:#fff;border-radius:5px;color:#24313b;cursor:pointer}button.primary{background:#244e68;color:#fff;border-color:#244e68}button.active{outline:2px solid #c78d35;outline-offset:1px}button:disabled{opacity:.42;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #dd9d36;outline-offset:2px}label{display:inline-flex;align-items:center;gap:5px}.note{font-size:13px;color:#59666f}.panel{background:#fff;border:1px solid #c8ced3;border-radius:7px;padding:10px 12px;margin-top:8px}.controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.label{font-size:13px;font-weight:600;min-width:90px}#screen{background:#fff;border:1px solid #c8ced3;border-radius:8px;overflow:hidden;margin-top:8px}#stage{background:#181818;display:flex;justify-content:center;align-items:center;height:clamp(260px,55vh,640px);overflow:hidden}canvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;aspect-ratio:3/2;object-fit:contain}#bar{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:#f6f7f8;border-bottom:1px solid #ddd}#phase{font-weight:600}#clock{font-variant-numeric:tabular-nums;min-width:75px;text-align:right}.settings{padding:7px 10px;display:flex;flex-direction:column;gap:7px}.settings>div{min-height:34px}.answers{background:#f6f7f8;padding:7px 10px;border-top:1px solid #ddd;min-height:48px}.answers .note{min-width:150px}#screen:fullscreen{border:0;border-radius:0;margin:0;display:flex;flex-direction:column;background:#fff}#screen:fullscreen #stage{height:auto;flex:1;min-height:0}#screen:fullscreen canvas{max-height:100%;max-width:100%;height:100%;width:auto}table{width:100%;border-collapse:collapse;margin:5px 0}th,td{border:1px solid #ccd2d6;text-align:center;padding:4px}th{background:#f3f5f7}summary{cursor:pointer}@media(max-width:600px){main{padding:8px}button,select{font-size:13px;padding:5px 7px}.label{min-width:auto}#bar{font-size:13px}#stage{height:40vh;min-height:180px}}
+</style></head><body><main><h1>奥行きの残効（KDE）</h1><p class="note">Preston, Kourtzi, &amp; Welchman (2009) に基づく連続体験版。中央の点付近を見続けてください。</p>
+<div id="screen"><div id="stage"><canvas id="canvas" width="960" height="640" aria-label="半円筒ドット刺激"></canvas></div>
+<div id="bar"><span id="phase" aria-live="polite">刺激を選択してください</span><span id="clock"></span><button id="stop" disabled>停止</button><button id="full">全画面切替</button></div>
+<div class="settings">
+<div class="controls"><span class="label">刺激の確認</span><button data-preview="convex">凸面</button><button data-preview="concave">凹面</button><button data-preview="probe">曖昧刺激</button><span class="note">停止せずに切り替え可能</span></div>
+<div class="controls"><span class="label">連続体験</span><button class="primary" data-run="convex">凸順応を繰り返す</button><button class="primary" data-run="concave">凹順応を繰り返す</button><button class="primary" data-run="baseline">順応なしを繰り返す</button></div>
+<div class="controls"><label>透視投影 <select id="perspective"><option value="3.5" selected>授業用（強調）</option><option value="7">中程度</option><option value="43.333333">原著の幾何比</option></select></label><label>順応 <select id="adaptMs"><option value="4000" selected>4秒</option><option value="8000">8秒</option><option value="12000">12秒</option></select></label><label>間隔 <select id="gapMs"><option value="1400" selected>1.4秒</option><option value="300">0.3秒</option><option value="0">なし</option></select></label><label>テスト <select id="probeMs"><option value="400">0.4秒</option><option value="1200" selected>1.2秒</option><option value="2500">2.5秒</option></select></label><label>試行間 <select id="postMs"><option value="2000">2秒</option><option value="4000" selected>4秒</option><option value="manual">手動で次へ</option></select></label><button id="original">原著相当の時間設定</button></div>
+</div><div class="answers controls"><span class="label">テストの見え方</span><button data-answer="convex" disabled>凸</button><button data-answer="concave" disabled>凹</button><button data-answer="unclear" disabled>平坦・不明</button><button id="next" disabled>次の試行へ</button><span id="feedback" class="note">回答は任意です。</span></div></div>
+<section class="panel"><details><summary>回答記録（任意）</summary><div id="summary">まだ回答はありません。</div><button id="reset">記録を消去</button><p class="note">設定ごとに集計。ページ内のみ保持し、送信しません。</p></details></section>
+<section class="panel"><details><summary>使い方・原著との相違</summary><p>刺激確認は任意の時間だけ観察できます。連続体験では順応→凝視→テスト→試行間を停止するまで反復します。順応なしは順応区間を省略します。試行間に回答できますが、回答しなくても自動で進みます。「手動で次へ」ではボタンを押すまで待機します。設定変更は停止中に行ってください。条件変更時は一旦停止し、残効が消えるまで休んでください。</p><p>刺激の生成はVer.3と同じ（375ドット、透視投影・近似陰影、正射影・シャッフル輝度とサイズ）。4秒の順応では10または11回の回転方向反転、延長時は同じ反転頻度を維持します。初期設定は授業用にテストを1.2秒、試行間を4秒としています。「原著相当の時間設定」は4秒／1.4秒／0.4秒／2秒に戻します。原著の注意課題・視角・表示輝度等は再現していません。短い試行間では順応が蓄積することがあります。気分が悪くなった場合は停止してください。</p><p><a href="https://doi.org/10.1523/JNEUROSCI.5021-08.2009" target="_blank" rel="noopener">Preston et al. (2009), Journal of Neuroscience, 29, 1688–1698.</a></p></details></section></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),canvas=$('canvas'),ctx=canvas.getContext('2d'),N=375,R=125,H=520,BG=24,PEAK=31.8*Math.PI/180;
+const names={convex:'凸面',concave:'凹面',probe:'曖昧刺激',baseline:'順応なし'};
+const records=[];let token=0,raf=0,mode=null,currentTrial=null,manualNext=false,advance=false;
+function rng(seed){return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;};}
+function shuffled(arr,random){let a=arr.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+// Stratified angular samples: both convex and concave have the same base distribution.
+function makeDots(seed){let rand=rng(seed);return Array.from({length:N},(_,i)=>({theta:((i+rand())/N-.5)*Math.PI,y:(rand()-.5)*H,r:1.55+rand()*.95}));}
+function unit(x,z){let l=Math.hypot(x,z);return [x/l,z/l];}
+// Coordinate convention: positive z points TOWARD the observer. Both visible surface normals face the observer.
+function project(p,a,s,d){let t=p.theta+a,x=R*Math.sin(t),z=s*R*Math.cos(t),k=d/(d-z);return {x:x*k,y:p.y*k,z,r:p.r*k,t,k};}
+// Directional lighting. Convex and concave normals differ in x, not in the sign of the camera-facing z component.
+// Orthogonal light direction, common material and ambient terms; same luminance range for both conditions.
+function shade(t,s){const nx=s*Math.sin(t),nz=Math.cos(t);const [lx,lz]=unit(-.80,.60);const [hx,hz]=unit(lx,lz+1);let diffuse=Math.max(0,nx*lx+nz*lz),spec=Math.pow(Math.max(0,nx*hx+nz*hz),18);return 92+115*diffuse+28*spec;}
+function makeScene(d,seed=7351){const dots=makeDots(seed);const lum=[],size=[];for(const p of dots){for(const s of [1,-1]){lum.push(shade(p.theta,s));size.push(project(p,0,s,d).r);}}let random=rng(seed+12345);const pl=shuffled(lum,random),pr=shuffled(size,random);return {dots,probe:dots.map((p,i)=>({...p,lum:pl[i],probeR:pr[i]})),d};}
+function clear(){ctx.fillStyle=`rgb(${BG},${BG},${BG})`;ctx.fillRect(0,0,960,640);}
+function fix(){ctx.fillStyle='#d0d0d0';ctx.beginPath();ctx.arc(480,320,3,0,Math.PI*2);ctx.fill();}
+function draw(mode,a,scene){clear();if(mode==='blank'){fix();return;}let s=mode==='convex'?1:-1,pts=mode==='probe'?scene.probe.map(p=>({x:R*Math.sin(p.theta+a),y:p.y,z:0,r:p.probeR,lum:p.lum})):scene.dots.map(p=>{let q=project(p,a,s,scene.d);return {...q,lum:shade(q.t,s)};}).sort((a,b)=>a.z-b.z);
+// Common global spatial scale, so the strongest perspective still fits the canvas. No background gradient or shape mask.
+let scale=Math.min(1,1.10*(1-R/scene.d));for(const p of pts){let l=Math.round(p.lum);ctx.fillStyle=`rgb(${l},${l},${l})`;ctx.beginPath();ctx.arc(480+p.x*scale,320+p.y*scale,p.r*scale,0,2*Math.PI);ctx.fill();}fix();}
+function oscillation(t,n,dir){const f=n/8,w=2*Math.PI*f;return dir*PEAK/w*Math.sin(w*t/1000);}
+
+const optionIds=['perspective','adaptMs','gapMs','probeMs','postMs'];
+const answerButtons=[...document.querySelectorAll('[data-answer]')];
+function config(){return {d:+$('perspective').value*R,ratio:$('perspective').value,adapt:+$('adaptMs').value,gap:+$('gapMs').value,probe:+$('probeMs').value,post:$('postMs').value};}
+function ui(label,ms=null){$('phase').textContent=label;$('clock').textContent=ms===null?'':(Math.max(0,ms)/1000).toFixed(1)+' 秒';}
+function answers(on){answerButtons.forEach(b=>b.disabled=!on);$('next').disabled=!on&&!(currentTrial&&currentTrial.answered&&manualNext);}
+function lock(on){optionIds.forEach(id=>$(id).disabled=on);$('original').disabled=on;$('stop').disabled=!on;}
+function active(btn){document.querySelectorAll('[data-run],[data-preview]').forEach(b=>b.classList.toggle('active',b===btn));}
+function halt(){token++;cancelAnimationFrame(raf);raf=0;mode=null;currentTrial=null;manualNext=false;advance=false;answers(false);$('next').disabled=true;lock(false);active(null);draw('blank',0,makeScene(3.5*R));ui('停止中：刺激を選択してください');$('feedback').textContent='回答は任意です。';}
+function launch(btn,preview){halt();const id=token,cfg=config(),scene=makeScene(cfg.d);mode=preview?'preview':'run';lock(true);active(btn);let kind=preview?btn.dataset.preview:btn.dataset.run;let t0=null,phaseName=preview?'preview':'initial',trial=0,n=10,dir=1,probeDir=1;
+function transition(p,now){phaseName=p;t0=now;if(p==='adapt'){n=10+Math.floor(Math.random()*2);dir=Math.random()<.5?-1:1;}if(p==='probe')probeDir=Math.random()<.5?-1:1;if(p==='post'){currentTrial={kind,trial,cfg,answered:false};manualNext=cfg.post==='manual';advance=false;answers(true);$('feedback').textContent='回答は任意です。';}else {currentTrial=null;manualNext=false;advance=false;answers(false);$('next').disabled=true;}}
+function beginTrial(now){trial++;$('feedback').textContent='回答は任意です。';transition(kind==='baseline'?'gap':'adapt',now);}
+function frame(now){if(id!==token)return;if(t0===null)t0=now;let e=now-t0;
+if(phaseName==='preview'){draw(kind,oscillation(e,5,1),scene);ui(names[kind]+'：確認モード');}
+else { // Advance phases before drawing, so the canvas never moves or changes dimensions.
+if(phaseName==='initial'&&e>=800)beginTrial(now);
+if(phaseName==='adapt'&&now-t0>=cfg.adapt)transition('gap',now);
+if(phaseName==='gap'&&now-t0>=cfg.gap)transition('probe',now);
+if(phaseName==='probe'&&now-t0>=cfg.probe)transition('post',now);
+if(phaseName==='post'&&(advance||(cfg.post!=='manual'&&now-t0>=+cfg.post)))beginTrial(now);
+if(phaseName==='gap'&&now-t0>=cfg.gap)transition('probe',now);
+e=now-t0;const prefix=names[kind]+'｜第 '+Math.max(1,trial)+' 試行｜';
+if(phaseName==='adapt'){draw(kind,oscillation(e,n,dir),scene);ui(prefix+'順応',cfg.adapt-e);}
+else if(phaseName==='probe'){draw('probe',oscillation(e,10,probeDir),scene);ui(prefix+'テスト',cfg.probe-e);}
+else {draw('blank',0,scene);if(phaseName==='post')ui(prefix+'回答・休止',cfg.post==='manual'?null:+cfg.post-e);else ui(phaseName==='initial'?'中央の点を見てください':prefix+'凝視',phaseName==='initial'?800-e:cfg.gap-e);}}
+raf=requestAnimationFrame(frame);}
+raf=requestAnimationFrame(frame);}
+answerButtons.forEach(b=>b.onclick=()=>{if(!currentTrial||currentTrial.answered)return;currentTrial.answered=true;records.push({kind:currentTrial.kind,answer:b.dataset.answer,cfg:currentTrial.cfg});answers(false);$('next').disabled=false;$('feedback').textContent='記録しました。';update();});
+$('next').onclick=()=>{if(currentTrial)advance=true;};
+function update(){if(!records.length){$('summary').textContent='まだ回答はありません。';return;}const groups=new Map();for(const r of records){let c=r.cfg,key=[c.ratio,c.adapt,c.gap,c.probe,c.post].join('|');if(!groups.has(key))groups.set(key,{cfg:c,rs:[]});groups.get(key).rs.push(r);}let html='';for(const {cfg:c,rs} of groups.values()){html+='<p class="note">距離/半径 '+Number(c.ratio).toFixed(1)+'、順応 '+c.adapt/1000+'秒、間隔 '+c.gap/1000+'秒、テスト '+c.probe/1000+'秒、試行間 '+(c.post==='manual'?'手動':+c.post/1000+'秒')+'</p><table><tr><th>条件</th><th>凸</th><th>凹</th><th>平坦・不明</th></tr>';for(const k of ['baseline','convex','concave'])html+='<tr><th>'+names[k]+'</th>'+['convex','concave','unclear'].map(a=>'<td>'+rs.filter(r=>r.kind===k&&r.answer===a).length+'</td>').join('')+'</tr>';html+='</table>';} $('summary').innerHTML=html;}
+$('reset').onclick=()=>{records.length=0;update();};$('stop').onclick=halt;
+for(const b of document.querySelectorAll('[data-preview]'))b.onclick=()=>launch(b,true);
+for(const b of document.querySelectorAll('[data-run]'))b.onclick=()=>launch(b,false);
+$('original').onclick=()=>{$('adaptMs').value='4000';$('gapMs').value='1400';$('probeMs').value='400';$('postMs').value='2000';};
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('screen').requestFullscreen();}catch(e){$('feedback').textContent='全画面に切り替えられませんでした。';}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')halt();});document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode)halt();});
+clear();fix();
+</script></body></html>
